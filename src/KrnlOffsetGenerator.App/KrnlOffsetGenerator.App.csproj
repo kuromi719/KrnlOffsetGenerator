@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\KrnlOffsetGenerator.Core\KrnlOffsetGenerator.Core.csproj" />
+    <ProjectReference Include="..\KrnlOffsetGenerator.Remote\KrnlOffsetGenerator.Remote.csproj" />
+    <ProjectReference Include="..\KrnlOffsetGenerator.Pdb\KrnlOffsetGenerator.Pdb.csproj" />
+    <ProjectReference Include="..\KrnlOffsetGenerator.Generation\KrnlOffsetGenerator.Generation.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

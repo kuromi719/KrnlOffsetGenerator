@@ -1,0 +1,10 @@
+bin/
+obj/
+output/*
+!output/.gitkeep
+!output/KRNLOffsets.h
+*.msu
+*.cab
+*.pdb
+*.exe
+*.part

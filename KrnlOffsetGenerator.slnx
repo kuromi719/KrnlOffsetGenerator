@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KrnlOffsetGenerator.App/KrnlOffsetGenerator.App.csproj" />
+    <Project Path="src/KrnlOffsetGenerator.Core/KrnlOffsetGenerator.Core.csproj" />
+    <Project Path="src/KrnlOffsetGenerator.Generation/KrnlOffsetGenerator.Generation.csproj" />
+    <Project Path="src/KrnlOffsetGenerator.Pdb/KrnlOffsetGenerator.Pdb.csproj" />
+    <Project Path="src/KrnlOffsetGenerator.Remote/KrnlOffsetGenerator.Remote.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KrnlOffsetGenerator.Tests/KrnlOffsetGenerator.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,63 @@
+﻿<Window x:Class="KrnlOffsetGenerator.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KrnlOffsetGenerator" Width="1200" Height="780" MinWidth="1000" MinHeight="620">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="KrnlOffsetGenerator" FontSize="22" FontWeight="Bold"/>
+            <TextBlock Text="Windows 11 x64 kernel offsets from Winbindex and Microsoft Symbol Server" Foreground="Gray"/>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <TextBlock Text="Mode:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <RadioButton x:Name="BasicRadio" Content="Basic" GroupName="Mode" IsChecked="True" Margin="8,0,0,0" Checked="ModeChanged"/>
+                <RadioButton x:Name="AdvancedRadio" Content="Advanced" GroupName="Mode" Margin="12,0,0,0" Checked="ModeChanged"/>
+                <TextBlock x:Name="ModeHint" Margin="16,0,0,0" Foreground="Gray" VerticalAlignment="Center" Text="Basic: core offsets only, simplified results."/>
+                <TextBlock Margin="24,0,0,0" Foreground="DarkSlateGray" VerticalAlignment="Center" Text="Architecture: x64"/>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <DockPanel>
+                <TextBlock Text="Output header:" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button x:Name="BrowseButton" Content="Browse..." DockPanel.Dock="Right" Width="90" Margin="8,0,0,0" Click="BrowseButton_Click"/>
+                <TextBox x:Name="OutputPathText" Margin="8,0,0,0" VerticalContentAlignment="Center"/>
+            </DockPanel>
+            <TextBlock Text="Preview" FontWeight="Bold" Margin="0,8,0,4"/>
+            <TextBox x:Name="PreviewText" Height="150" FontFamily="Consolas" FontSize="12" IsReadOnly="True" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+        </StackPanel>
+        <Grid Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="300"/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="Windows 11 builds (x64)" Grid.Column="0">
+                <StackPanel Margin="8">
+                    <StackPanel x:Name="BuildsPanel"/>
+                    <Button x:Name="RunButton" Content="Download &amp;&amp; Extract" Margin="0,12,0,0" Height="32" Click="RunButton_Click"/>
+                    <Button x:Name="GenerateButton" Content="Generate Header" Margin="0,8,0,0" Height="32" IsEnabled="False" Click="GenerateButton_Click"/>
+                    <ProgressBar x:Name="Progress" Height="18" Margin="0,12,0,0" Minimum="0" Maximum="100"/>
+                    <TextBlock x:Name="StatusText" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Grid.Column="2" Header="Results">
+                <DockPanel>
+                    <GroupBox x:Name="LogGroup" Header="Log" DockPanel.Dock="Bottom" Height="150" Margin="0,6,0,0" Visibility="Collapsed">
+                        <TextBox x:Name="LogBox" FontFamily="Consolas" FontSize="11" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                    </GroupBox>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="MatrixPanel" Margin="6"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </GroupBox>
+            <GroupBox Grid.Column="4" Header="Offsets">
+                <DockPanel>
+                    <TextBlock x:Name="OffsetHint" DockPanel.Dock="Top" Margin="8,6" TextWrapping="Wrap" Foreground="Gray" Text="Core offsets are always included in Basic mode."/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="OffsetsPanel" Margin="8,0,8,8"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
